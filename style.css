@@ -1,0 +1,727 @@
+/* ==========================================================================
+   20층 학교 탈출! 탑다운 좀비 RPG - 스타일시트 (style.css)
+   - 3단계 완성본: HUD, 5단계 등급 테마, 층간 자판기(70%) & 상점(35%) 모달,
+     20층 옥상 탈출 엔딩 화면까지 모두 포함
+   ========================================================================== */
+
+/* 1. 기본 초기화 및 배경 색상 설정 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+}
+
+/* 2. 전체 앱 레이아웃 컨테이너 */
+.app-container {
+  width: 100%;
+  max-width: 1420px;
+  background-color: #1e293b;
+  border: 2px solid #334155;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 3. 상단 상태 표시줄 (HUD) 스타일 */
+.hud-header {
+  background-color: #090d16;
+  padding: 12px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #334155;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hud-left,
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.floor-badge {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1.05rem;
+  padding: 8px 16px;
+  border-radius: 8px;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
+}
+
+.location-badge {
+  background-color: #334155;
+  color: #38bdf8;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid #475569;
+}
+
+/* 체력(HP) 바 영역 */
+.hp-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #1e293b;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #475569;
+}
+
+.hp-label {
+  font-weight: 700;
+  color: #f87171;
+  font-size: 0.95rem;
+}
+
+.hp-bar-bg {
+  width: 210px;
+  height: 16px;
+  background-color: #0f172a;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid #334155;
+}
+
+.hp-bar-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #4ade80);
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.hp-text {
+  font-weight: 700;
+  font-size: 0.9rem;
+  min-width: 90px;
+  text-align: right;
+}
+
+.stat-pill {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  background-color: #1e293b;
+  border: 1px solid #475569;
+}
+
+.coin-pill strong {
+  color: #facc15;
+  font-size: 1.08rem;
+}
+
+.survivor-pill strong {
+  color: #4ade80;
+  font-size: 1.08rem;
+}
+
+.sound-toggle-btn {
+  background-color: #1e293b;
+  color: #e2e8f0;
+  border: 1px solid #475569;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.sound-toggle-btn:hover {
+  background-color: #334155;
+}
+
+/* 4. 메인 게임 영역 (좌측 패널 - 캔버스 - 우측 패널) */
+.game-main {
+  display: grid;
+  grid-template-columns: 260px 1fr 280px;
+  gap: 14px;
+  padding: 14px;
+  align-items: start;
+}
+
+.side-panel {
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 585px;
+}
+
+.panel-title {
+  font-size: 0.88rem;
+  color: #94a3b8;
+  border-bottom: 1px solid #334155;
+  padding-bottom: 5px;
+  margin-top: 2px;
+}
+
+/* 능력치 리스트 */
+.stat-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1e293b;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.stat-list li strong {
+  color: #38bdf8;
+}
+
+/* 누적 버프 박스 */
+.buff-summary-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background-color: #1e293b;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+}
+
+.buff-tag {
+  background-color: #0f172a;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 0.77rem;
+  color: #4ade80;
+  font-weight: 700;
+  text-align: center;
+  border: 1px solid rgba(74, 222, 128, 0.3);
+}
+
+/* 장착 장비 및 좀비 정보 박스 */
+.equip-box,
+.zombie-info-box {
+  background-color: #1e293b;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.81rem;
+  line-height: 1.5;
+  border: 1px solid #334155;
+}
+
+.zombie-info-box strong {
+  color: #f87171;
+}
+
+.equip-slot {
+  padding: 6px 8px;
+  background-color: #0f172a;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  border: 1px solid #334155;
+  font-weight: 600;
+}
+
+.equip-slot:last-child {
+  margin-bottom: 0;
+}
+
+/* 가방(인벤토리) 영역 */
+.inventory-box {
+  flex: 1;
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 8px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.empty-inv {
+  color: #64748b;
+  font-size: 0.78rem;
+  text-align: center;
+  margin-top: 18px;
+}
+
+.inv-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 8px;
+  background-color: #0f172a;
+  border-radius: 6px;
+  font-size: 0.77rem;
+  cursor: pointer;
+  border-left: 4px solid #3b82f6;
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.inv-item:hover {
+  background-color: #1e293b;
+  transform: translateX(2px);
+}
+
+.inv-use-btn {
+  background-color: #334155;
+  color: #f8fafc;
+  border: none;
+  padding: 3px 7px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.inv-use-btn:hover {
+  background-color: #475569;
+}
+
+/* 5단계 등급별 색상 표 (우측 패널) */
+.tier-table-box {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.76rem;
+}
+
+.tier-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background-color: rgba(15, 23, 42, 0.55);
+}
+
+.tier-rare { color: #60a5fa; }
+.tier-srare { color: #c084fc; }
+.tier-epic { color: #f472b6; }
+.tier-legend { color: #facc15; }
+.tier-trans { color: #f87171; font-weight: 800; }
+
+/* 키보드 버튼(kbd) 디자인 */
+kbd {
+  background-color: #334155;
+  color: #f8fafc;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.74rem;
+  border-bottom: 2px solid #0f172a;
+}
+
+.sub-desc {
+  color: #94a3b8;
+  font-size: 0.75rem;
+  margin-top: 4px;
+}
+
+/* 5. 중앙 캔버스 영역 */
+.canvas-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+#gameCanvas {
+  background-color: #111827;
+  border: 3px solid #475569;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  cursor: crosshair;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 840 / 540;
+  display: block;
+}
+
+/* [넓은 화면 모드 & 전체화면 모드] 좌우 패널을 접고 게임 화면을 시원하게 확대! */
+.app-container.wide-mode,
+.app-container:fullscreen {
+  max-width: 100vw;
+  width: 100vw;
+  min-height: calc(100vh - 16px);
+  border-radius: 10px;
+}
+
+.app-container:fullscreen {
+  height: 100vh;
+  border-radius: 0;
+  border: none;
+}
+
+.app-container.wide-mode .game-main,
+.app-container:fullscreen .game-main {
+  grid-template-columns: 1fr;
+  flex: 1;
+  align-items: center;
+  padding: 10px 16px;
+}
+
+.app-container.wide-mode .side-panel,
+.app-container:fullscreen .side-panel {
+  display: none;
+}
+
+.app-container.wide-mode #gameCanvas,
+.app-container:fullscreen #gameCanvas {
+  width: auto;
+  max-width: 100%;
+  height: calc(100vh - 140px);
+  max-height: calc(100vh - 140px);
+}
+
+.sound-toggle-btn.active {
+  background-color: #0284c7;
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+.interaction-hint {
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  color: #e2e8f0;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  width: 100%;
+  text-align: center;
+}
+
+/* 6. 실시간 전투 로그 영역 */
+.log-container {
+  flex: 1;
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 8px;
+  overflow-y: auto;
+  font-size: 0.79rem;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.log-item {
+  padding: 4px 6px;
+  border-radius: 4px;
+  background-color: rgba(15, 23, 42, 0.65);
+  line-height: 1.35;
+}
+
+.log-item.reward {
+  color: #facc15;
+  border-left: 3px solid #facc15;
+}
+
+.log-item.combat {
+  color: #f87171;
+  border-left: 3px solid #f87171;
+}
+
+.log-item.info {
+  color: #38bdf8;
+  border-left: 3px solid #38bdf8;
+}
+
+.log-item.buff {
+  color: #4ade80;
+  border-left: 3px solid #4ade80;
+}
+
+/* ==========================================================================
+   7. [3단계 추가] 층간 자판기/상점 모달 & 20층 옥상 엔딩 모달 스타일
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(2, 6, 23, 0.84);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  padding: 20px;
+}
+
+.modal-overlay.hidden {
+  display: none;
+}
+
+.modal-card {
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  border: 2px solid #475569;
+  border-radius: 18px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+  width: 100%;
+  max-width: 920px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #334155;
+  padding-bottom: 14px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.modal-header h2 {
+  font-size: 1.35rem;
+  color: #f8fafc;
+}
+
+.modal-subtitle {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+.modal-coin-badge {
+  background-color: #090d16;
+  border: 2px solid #eab308;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  color: #fef08a;
+}
+
+.modal-coin-badge strong {
+  color: #facc15;
+  font-size: 1.2rem;
+}
+
+.intermission-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* 자판기/상점 각각의 섹션 박스 */
+.facility-section {
+  background-color: rgba(15, 23, 42, 0.85);
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.facility-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.facility-title-row h3 {
+  font-size: 1.1rem;
+  color: #38bdf8;
+}
+
+.facility-badge {
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: #1e293b;
+  color: #cbd5e1;
+  border: 1px solid #475569;
+}
+
+/* 상품 카드 그리드 */
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 12px;
+}
+
+.shop-item-card {
+  background-color: #1e293b;
+  border: 2px solid #475569;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.shop-item-card:hover {
+  transform: translateY(-3px);
+}
+
+.shop-item-card.sold {
+  opacity: 0.45;
+  pointer-events: none;
+  filter: grayscale(0.7);
+}
+
+.item-tier-pill {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.item-card-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 4px;
+}
+
+.item-card-desc {
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  line-height: 1.35;
+}
+
+.buy-btn {
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  cursor: pointer;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #090d16;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.buy-btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.buy-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.buy-btn:disabled {
+  background: #334155;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 8px;
+  border-top: 1px solid #334155;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  color: #ffffff;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.primary-btn:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+
+/* 20층 옥상 엔딩 카드 스타일 */
+.victory-card {
+  max-width: 640px;
+  text-align: center;
+  border-color: #eab308;
+  box-shadow: 0 0 50px rgba(234, 179, 8, 0.35);
+}
+
+.victory-badge {
+  display: inline-block;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #eab308, #f97316);
+  color: #090d16;
+  font-weight: 900;
+  padding: 6px 18px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+}
+
+.victory-desc {
+  color: #cbd5e1;
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+.victory-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  text-align: left;
+}
+
+.victory-stat-item {
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.victory-stat-item span {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.victory-stat-item strong {
+  font-size: 1.05rem;
+  color: #f8fafc;
+}
+
+.restart-btn {
+  background: linear-gradient(135deg, #22c55e, #15803d);
+  box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4);
+}

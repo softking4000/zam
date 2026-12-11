@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>20층 학교 탈출! 탑다운 좀비 RPG</title>
+  <!-- 외부 스타일시트(style.css) 연결 -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 전체 게임 화면을 감싸는 메인 컨테이너 -->
+  <div class="app-container" id="appContainer">
+    
+    <!-- 1. 상단 상태 표시줄 (HUD: 층수, 현재 장소, 체력, 코인, 구출한 생존자 수, 사운드 토글) -->
+    <header class="hud-header">
+      <div class="hud-left">
+        <div class="floor-badge" id="floorDisplay">1층 / 20층</div>
+        <div class="location-badge" id="locationDisplay">🏫 학교 복도</div>
+      </div>
+
+      <div class="hud-center">
+        <!-- 플레이어 체력(HP) 막대 그래프 -->
+        <div class="hp-container">
+          <span class="hp-label">❤️ 체력</span>
+          <div class="hp-bar-bg">
+            <div class="hp-bar-fill" id="hpBarFill"></div>
+          </div>
+          <span class="hp-text" id="hpText">100 / 100</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="stat-pill coin-pill">
+          💰 코인: <strong id="coinDisplay">0</strong>
+        </div>
+        <div class="stat-pill survivor-pill">
+          🧑‍🤝‍🧑 구출 생존자: <strong id="survivorDisplay">0</strong>명
+        </div>
+        <button class="sound-toggle-btn" id="wideModeBtn" title="화면을 넓게 보기 (단축키: F)">🖥️ 넓은 화면</button>
+        <button class="sound-toggle-btn" id="fullscreenBtn" title="전체화면으로 보기">⛶ 전체화면</button>
+        <button class="sound-toggle-btn" id="soundToggleBtn" title="효과음 켜기/끄기">🔊 소리 ON</button>
+      </div>
+    </header>
+
+    <!-- 2. 중앙 메인 영역 (왼쪽: 능력치·버프·장비·가방 / 가운데: 게임 캔버스 / 오른쪽: 확률표 및 전투 로그) -->
+    <main class="game-main">
+      
+      <!-- 왼쪽 패널: 플레이어 능력치, 생존자 버프 누적, 장착 장비, 가방(인벤토리) -->
+      <aside class="side-panel left-panel">
+        <h2 class="panel-title">📊 플레이어 능력치</h2>
+        <ul class="stat-list">
+          <li>
+            <span>⚔️ 총 공격력</span>
+            <strong id="statAtk">25</strong>
+          </li>
+          <li>
+            <span>⚡ 공격속도(초당)</span>
+            <strong id="statAspd">2.50회</strong>
+          </li>
+          <li>
+            <span>🏃 이동속도</span>
+            <strong id="statSpd">3.50</strong>
+          </li>
+          <li>
+            <span>🛡️ 총 방어력</span>
+            <strong id="statDef">0</strong>
+          </li>
+        </ul>
+
+        <h2 class="panel-title">🔮 누적 영구 버프 (버프구슬)</h2>
+        <div class="buff-summary-box">
+          <div class="buff-tag">⚔️ 공격 +<span id="buffAtkVal">0</span></div>
+          <div class="buff-tag">⚡ 공속 +<span id="buffAspdVal">0.00</span></div>
+          <div class="buff-tag">🏃 이속 +<span id="buffSpdVal">0.00</span></div>
+          <div class="buff-tag">❤️ 체력 +<span id="buffHpVal">0</span></div>
+        </div>
+
+        <h2 class="panel-title">🎒 현재 장착 장비</h2>
+        <div class="equip-box">
+          <div class="equip-slot" id="equipWeapon">⚾ 무기: 기본 야구방망이 (+0)</div>
+          <div class="equip-slot" id="equipArmor">🪖 방어구: 기본 국군 전투복 (+0)</div>
+        </div>
+
+        <h2 class="panel-title">💊 보유 치료약 & 가방 (<kbd>Q</kbd> 회복)</h2>
+        <div class="inventory-box" id="inventoryList">
+          <p class="empty-inv">아이템을 획득하면 여기에 표시됩니다.</p>
+        </div>
+      </aside>
+
+      <!-- 가운데 패널: 실제 탑다운 RPG가 그려지는 HTML5 캔버스 -->
+      <section class="canvas-wrapper">
+        <canvas id="gameCanvas" width="840" height="540"></canvas>
+        <!-- 화면 하단 상호작용 안내 배너 -->
+        <div class="interaction-hint" id="interactionHint">
+          💡 [W, A, S, D] 이동 | [마우스 좌클릭 / Space] 근거리 방망이 공격 | [E] 진입/계단 | [Q] 치료약 | [F] 넓은 화면
+        </div>
+      </section>
+
+      <!-- 오른쪽 패널: 좀비 정보, 등급별 확률표 및 실시간 전투 로그 -->
+      <aside class="side-panel right-panel">
+        <h2 class="panel-title">🧟 현재 층 좀비 & 조작</h2>
+        <div class="zombie-info-box">
+          <p>강화 배율: <strong id="zombieScaleText">x1.00</strong> | 남은 좀비: <strong id="zombieCountText">0마리</strong></p>
+          <p class="sub-desc"><kbd>WASD</kbd> 이동 | <kbd>좌클릭/Space</kbd> 근접공격 | <kbd>E</kbd> 진입/계단 | <kbd>Q</kbd> 회복 | <kbd>F</kbd> 넓은화면</p>
+        </div>
+
+        <h2 class="panel-title">💎 등급별 가격 · 자판기 / 상점 확률</h2>
+        <div class="tier-table-box">
+          <div class="tier-row tier-rare">
+            <span>🔵 희귀 (200코인)</span>
+            <strong>등장 75%</strong>
+          </div>
+          <div class="tier-row tier-srare">
+            <span>🟣 초희귀 (350코인)</span>
+            <strong>등장 50%</strong>
+          </div>
+          <div class="tier-row tier-epic">
+            <span>🩷 영웅 (570코인)</span>
+            <strong>등장 35%</strong>
+          </div>
+          <div class="tier-row tier-legend">
+            <span>🟡 레전더리 (800코인)</span>
+            <strong>등장 10%</strong>
+          </div>
+          <div class="tier-row tier-trans">
+            <span>🔴 초월 (1200코인)</span>
+            <strong>등장 1%</strong>
+          </div>
+          <p class="sub-desc" style="margin-top:4px; text-align:center;">
+            🪜 층간 등장: 🔮자판기 <strong>70%</strong> | 🛒상점 <strong>35%</strong>
+          </p>
+        </div>
+
+        <h2 class="panel-title">📢 실시간 전투 & 경제 로그</h2>
+        <div class="log-container" id="gameLog"></div>
+      </aside>
+
+    </main>
+
+  </div>
+
+  <!-- ======================================================================
+       [3단계 추가] 층간 이벤트 모달 (70% 랜덤 버프구슬 자판기 & 35% 종합 상점)
+       ====================================================================== -->
+  <div class="modal-overlay hidden" id="intermissionModal">
+    <div class="modal-card intermission-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="intermissionTitle">🪜 층과 층 사이 휴식 구역</h2>
+          <p class="modal-subtitle" id="intermissionSubtitle">다음 층으로 올라가기 전, 코인을 사용해 전력을 강화하세요!</p>
+        </div>
+        <div class="modal-coin-badge">
+          💰 보유 코인: <strong id="modalCoinDisplay">0</strong>
+        </div>
+      </div>
+
+      <!-- 자판기 & 상점 콘텐츠가 동적으로 채워지는 영역 -->
+      <div class="intermission-body" id="intermissionBody"></div>
+
+      <div class="modal-footer">
+        <button class="primary-btn" id="nextFloorBtn">🚀 다음 층으로 출발하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       [3단계 추가] 20층 옥상 돌파 & 생존자 구출 완료 최종 엔딩 모달
+       ====================================================================== -->
+  <div class="modal-overlay hidden" id="victoryModal">
+    <div class="modal-card victory-card">
+      <div class="victory-badge">🚁 20층 옥상 탈출 성공!</div>
+      <h2>🏆 학교 탈출 & 생존자 구출 완료!</h2>
+      <p class="victory-desc">
+        1층부터 20층 옥상까지 수많은 좀비를 물리치고 무사히 구조 헬기에 탑승했습니다!
+      </p>
+
+      <div class="victory-stats-grid" id="victoryStatsGrid"></div>
+
+      <div class="modal-footer" style="justify-content:center;">
+        <button class="primary-btn restart-btn" id="restartGameBtn">🔄 1층부터 새 게임 시작하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 게임 핵심 로직이 담긴 자바스크립트 파일 연결 -->
+  <script src="game.js"></script>
+</body>
+</html>
